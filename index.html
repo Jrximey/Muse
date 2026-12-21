@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Muse零基础注册教程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  /* 特刊主题:暖米白做旧纸面 + 鼠尾草绿/墨绿 + 暖金,正红只作小点缀 */
+  --bg:#f6f1e2; --surface:#efe7d2; --surface2:#e7dcc0; --ink:#2c3026; --ink2:#45483c; --ink3:#7c7e6e;
+  --line:#ddd0ad; --line2:#c3b083;
+  --accent:#5c7052; --accent-hover:#42543a; --accent-ink:#fdfaf0; --accent-soft:#dde3cf;
+  --gold:#a98d54; --gold-ink:#7d6535; --gold-soft:#efe6cd;
+  --red:#b3272d;
+  --amber:#5c7052; --amber-soft:#efe7d2;
+  --code-bg:#252a20; --code-ink:#f0ead6; --code-btn:#3a4130;
+  --chip:#e9e0c8;
+  --card-hover:#fdfaf1;
+  --sb-bg:#f0e9d6; --sb-ink:#2c3026; --sb-ink2:#7c7e6e; --sb-line:#ddd0ad;
+  --sb-hover:#e7dec4; --sb-active:#d9e0c4; --sb-accent:#42543a; --sb-ph:#9a9887;
+  --seal:#20211c; --seal-ink:#f3ecd9;
+  --shadow:0 2px 10px rgba(44,48,38,.08);
+  --radius:16px;
+  --sidebar-w:308px;
+  --topbar-h:61px;
+  --font-sans:"Archivo","Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-serif:"Noto Serif SC","Copernicus","Tiempos Headline",Georgia,"Songti SC","STSong",serif;
+  --font-script:"Great Vibes","Noto Serif SC",cursive;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#21241d; --surface:#292c23; --surface2:#323529; --ink:#ede8d4; --ink2:#cfcbb7; --ink3:#9d9c8b;
+    --line:#3f4234; --line2:#5a5c48;
+    --accent:#a9bd97; --accent-hover:#c2d4ae; --accent-ink:#21241d; --accent-soft:#333a2b;
+    --gold:#c6a96a; --gold-ink:#d3b878; --gold-soft:#33301f;
+    --red:#e0655f;
+    --amber:#a9bd97; --amber-soft:#292c23;
+    --code-bg:#161813; --code-ink:#ece7d3; --code-btn:#2c2f24;
+    --chip:#323529;
+    --card-hover:#2d3026;
+    --sb-bg:#262922; --sb-ink:#ede8d4; --sb-ink2:#9d9c8b; --sb-line:#3f4234;
+    --sb-hover:#2f332a; --sb-active:#333a2b; --sb-accent:#c2d4ae; --sb-ph:#8a897b;
+    --seal:#ede8d4; --seal-ink:#26281f;
+    --shadow:0 2px 12px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+html{overflow:hidden;overscroll-behavior:none}
+body{
+  margin:0;color:var(--ink);font-family:var(--font-serif);-webkit-font-smoothing:antialiased;
+  height:100dvh;overflow:hidden;overscroll-behavior:none;
+  display:flex;flex-direction:column;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse at 16% 10%, rgba(169,141,84,.10), transparent 55%),
+    radial-gradient(ellipse at 86% 92%, rgba(92,112,82,.10), transparent 52%),
+    repeating-linear-gradient(0deg, rgba(44,48,38,.016) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(44,48,38,.013) 0 1px, transparent 1px 4px);
+}
+@media (prefers-color-scheme: dark){
+  body{
+    background-image:
+      radial-gradient(ellipse at 16% 10%, rgba(198,169,106,.06), transparent 55%),
+      radial-gradient(ellipse at 86% 92%, rgba(169,189,151,.05), transparent 52%),
+      repeating-linear-gradient(0deg, rgba(237,232,212,.012) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(237,232,212,.010) 0 1px, transparent 1px 4px);
+  }
+}
+::selection{background:rgba(169,141,84,.30)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--accent);text-underline-offset:3px;word-break:break-all;transition:color .18s ease}
+a:hover{color:var(--accent-hover)}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- top bar (fixed, never scrolls away) ---------- */
+.topbar{
+  flex:0 0 var(--topbar-h);display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:transparent;border-bottom:1px solid var(--line);
+}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-width:40px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink);font-size:15px;line-height:1;
+  transition:background-color .18s ease,border-color .18s ease;
+}
+.icon-btn:hover{border-color:var(--line2);background:var(--surface2)}
+.topbar .crumb{font-family:var(--font-serif);font-weight:400;font-size:16px;letter-spacing:-.01em;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .spacer{flex:1}
+.topbar-mark{
+  font-family:var(--font-sans);font-size:10.5px;font-weight:600;letter-spacing:.24em;
+  color:var(--ink3);white-space:nowrap;text-transform:uppercase;
+}
+@media (max-width:640px){.topbar-mark{display:none}}
+
+/* ---------- 特刊装饰:锯齿圆章 / 刊头 / 花体署名 / 条形码 / 邮戳水印 ---------- */
+.sb-brand-row{display:flex;align-items:center;gap:12px}
+.seal{position:relative;width:54px;height:54px;flex:0 0 auto}
+.seal i{position:absolute;inset:4px;background:var(--seal);border-radius:7px}
+.seal i:nth-child(2){transform:rotate(30deg)}
+.seal i:nth-child(3){transform:rotate(60deg)}
+.seal .seal-txt{
+  position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--seal-ink);font-family:var(--font-sans);line-height:1.15;text-align:center;
+}
+.seal .seal-txt b{font-size:15px;font-weight:700;letter-spacing:.04em}
+.seal .seal-txt small{font-size:7.5px;font-weight:600;letter-spacing:.08em}
+.masthead{
+  margin-top:13px;padding-top:9px;border-top:1px solid var(--sb-line);
+  font-family:var(--font-sans);font-size:9.5px;font-weight:600;letter-spacing:.26em;
+  color:var(--sb-ink2);text-transform:uppercase;white-space:nowrap;overflow:hidden;
+}
+.signature{
+  font-family:var(--font-script);font-size:27px;line-height:1;color:var(--red);
+  margin-top:2px;transform:rotate(-3deg);transform-origin:left center;
+}
+.sb-footer{margin-top:22px;padding:14px 10px 0;border-top:1px solid var(--sb-line)}
+.barcode{display:block;width:118px;height:30px;color:var(--sb-ink);opacity:.75}
+.sb-footer-line{
+  margin-top:5px;font-family:var(--font-sans);font-size:8.5px;font-weight:600;
+  letter-spacing:.22em;color:var(--sb-ink2);text-transform:uppercase;
+}
+.stamp{
+  position:fixed;z-index:3;pointer-events:none;color:var(--ink);
+  opacity:.055;transform:rotate(-14deg);
+}
+.stamp svg{display:block;width:100%;height:100%}
+.stamp-a{width:172px;height:172px;top:96px;right:4.5vw}
+.stamp-b{width:138px;height:138px;bottom:52px;left:calc(var(--sidebar-w) + 3vw);transform:rotate(11deg)}
+body.sb-hidden .stamp-b{left:3vw}
+@media (max-width:820px){.stamp-b{left:4vw}.stamp-a{right:5vw;top:84px}}
+
+/* ---------- layout: fixed shell, each pane scrolls itself ---------- */
+.layout{flex:1;min-height:0;display:flex;align-items:stretch}
+.main-col{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.sidebar{
+  width:var(--sidebar-w);flex:0 0 var(--sidebar-w);height:100%;min-height:0;
+  display:flex;flex-direction:column;overflow:hidden;
+  background-color:var(--sb-bg);color:var(--sb-ink);
+  background-image:repeating-linear-gradient(0deg, rgba(44,48,38,.014) 0 1px, transparent 1px 3px),repeating-linear-gradient(90deg, rgba(44,48,38,.011) 0 1px, transparent 1px 4px);
+  border-right:1px solid var(--sb-line);
+  padding:18px 14px 0;transition:margin-left .35s ease, transform .38s ease;
+}
+/* 刊头 / 标题 / 搜索 / 索引总览固定不动,只有下面的目录列表在这个小窗口里滚动 */
+.nav-scroll{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:2px 0 26px;
+  scrollbar-width:thin;scrollbar-color:var(--sb-line) transparent;
+}
+.nav-scroll::-webkit-scrollbar{width:6px}
+.nav-scroll::-webkit-scrollbar-thumb{background:var(--sb-line);border-radius:3px}
+body.sb-hidden .sidebar{margin-left:calc(var(--sidebar-w) * -1)}
+.reader{flex:1;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.scrim{position:fixed;inset:0;background:rgba(20,20,19,.42);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:55}
+body.sb-in .scrim{opacity:1;pointer-events:auto}
+
+/* sidebar internals (light warm beige) */
+.sb-brand{padding:2px 10px 14px;border-bottom:1px solid var(--sb-line);margin-bottom:14px}
+.sb-brand .sb-title{font-family:var(--font-serif);font-size:19px;font-weight:600;letter-spacing:-.01em;color:var(--sb-ink)}
+.sb-brand .sb-sub{font-size:12px;color:var(--sb-ink2);margin-top:3px}
+.searchbox{position:relative;margin-bottom:10px}
+.searchbox input{
+  width:100%;padding:10px 14px 10px 38px;border:1px solid var(--sb-line);border-radius:999px;
+  background:var(--card-hover);color:var(--sb-ink);font-size:14px;font-family:inherit;min-height:42px;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.searchbox input::placeholder{color:var(--sb-ph)}
+.searchbox input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(92,112,82,.22)}
+.searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--sb-ink2);pointer-events:none}
+.nav-home{
+  position:relative;display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:10px 12px;min-height:44px;
+  border:none;border-radius:10px;background:none;color:var(--sb-ink);font-size:14px;font-weight:500;
+  transition:background-color .32s ease,color .32s ease;
+}
+.nav-home svg{color:var(--sb-ink2);flex:0 0 auto;transition:color .32s ease}
+.nav-home:hover{background:var(--sb-hover)}
+.nav-home:active{background:var(--sb-active)}
+.nav-home.active{background:var(--sb-active)}
+.nav-home.active svg{color:var(--sb-accent)}
+.group{margin-top:16px}
+.group-head{
+  display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:8px 10px;min-height:38px;
+  background:none;border:none;color:var(--sb-ink2);font-family:var(--font-sans);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+  transition:color .32s ease;
+}
+.group-head:hover{color:var(--sb-ink)}
+.group-head .chev{transition:transform .38s ease;font-size:11px}
+.group.closed .group-head .chev{transform:rotate(-90deg)}
+.group.closed .group-items{display:none}
+.group-items{display:flex;flex-direction:column;gap:2px}
+.group:not(.closed) .group-items{animation:groupIn .42s ease both}
+@keyframes groupIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+.nav-item{
+  position:relative;display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;min-height:44px;
+  border:none;border-radius:10px;background:none;color:var(--sb-ink);font-size:13.5px;line-height:1.6;
+  transition:background-color .32s ease,color .32s ease;
+}
+.nav-item:hover{background:var(--sb-hover)}
+.nav-item:active{background:var(--sb-active)}
+.nav-item.active{background:var(--sb-active)}
+.nav-item .num{
+  flex:0 0 auto;font-family:var(--font-mono);font-size:11px;color:var(--sb-ink2);background:none;
+  border:1px solid var(--sb-line);border-radius:999px;padding:1px 7px;margin-top:2px;
+  transition:color .32s ease,border-color .32s ease;
+}
+.nav-item.active .num{color:var(--sb-accent);border-color:color-mix(in srgb,var(--sb-accent) 55%,transparent)}
+.nav-item .t{flex:1;min-width:0}
+.nav-item .t small{display:block;color:var(--sb-ink2);font-size:11.5px;line-height:1.5;margin-top:1px}
+.nav-item.hidden,.group.hidden,.nav-home.hidden{display:none}
+.no-result{display:none;padding:14px 10px;color:var(--sb-ink2);font-size:13.5px;line-height:1.6}
+.no-result.show{display:block}
+.search-hint{display:none;width:100%;text-align:left;padding:12px 10px;margin-top:4px;background:none;border:none;border-top:1px dashed var(--sb-line);color:var(--sb-ink2);font:inherit;font-size:13px;line-height:1.65;cursor:pointer}
+.search-hint.show{display:block}
+.search-hint:hover{color:var(--sb-ink)}
+
+/* ---------- 分级目录:每篇文章下方自动生成的标题大纲 ---------- */
+.nav-wrap{position:relative}
+.nav-wrap.wrap-hidden{display:none}
+.nav-wrap .nav-item{padding-right:40px}
+.toc-toggle{
+  position:absolute;top:7px;right:4px;width:32px;height:32px;min-height:32px;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  border:none;border-radius:8px;background:none;color:var(--sb-ink2);font-size:11px;line-height:1;
+  transition:transform .3s ease,background-color .2s ease,color .2s ease;
+}
+.toc-toggle:hover{background:var(--sb-hover);color:var(--sb-ink)}
+.nav-wrap.toc-open .toc-toggle{transform:rotate(180deg)}
+.toc{display:none;margin:2px 0 6px 17px;padding:4px 0 6px;border-left:1px solid var(--sb-line)}
+.nav-wrap.toc-open .toc{display:block;animation:groupIn .35s ease both}
+.toc-link{
+  position:relative;display:block;width:100%;text-align:left;border:none;background:none;color:var(--sb-ink2);
+  padding:5px 10px;min-height:32px;line-height:1.55;border-radius:0 8px 8px 0;
+  transition:background-color .25s ease,color .25s ease;
+}
+.toc-link:hover{background:var(--sb-hover);color:var(--sb-ink)}
+.toc-link.toc-l1{font-size:13.5px;font-weight:700;color:var(--sb-ink);padding-left:12px}
+.toc-link.toc-l2{font-size:13px;font-weight:600;color:var(--sb-ink);padding-left:12px}
+.toc-link.toc-l3{font-size:12.5px;font-weight:400;padding-left:25px}
+.toc-link.current{background:var(--sb-active);color:var(--sb-accent);font-weight:600}
+.toc-link.current::before{content:"";position:absolute;left:-1px;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--sb-accent)}
+.md h1,.md h2,.md h3{scroll-margin-top:16px}
+
+/* ---------- reader / markdown ---------- */
+.reader-inner{max-width:860px;margin:0 auto;padding:34px 26px 72px}
+/* 长链接 / 长 URL(纯文本或链接)必须在正文宽度内断行,不得撑宽页面 */
+.md{overflow-wrap:anywhere}
+/* 正文链接统一渲染为深色代码块小窗,与代码块完全一致:深色圆角块、等宽字体、单行不换行,
+   长链接在块内横向滑动,右端带复制按钮;结构由 decorate() 把外链 <a> 包成 .codeblock.linkblock,
+   行内代码里写的网址(带协议的 URL、github.com/… 这类域名路径)也由 decorate() 换成同一结构,
+   不再留浅色小条;例外:doc06《20 个 GitHub 仓库》整篇按刚换完主题时那一刻的渲染——普通链接
+   保持原来的行内样式、行内代码是随正文自然断行的浅色小片(见下方 .orig-doc 覆盖),都不包深色块(decorate() 里对 doc06 跳过两处包裹);
+   页内 # 锚点仍是普通行内链接,不套此样式 */
+.link-scroll{
+  overflow-x:auto;white-space:nowrap;padding:13px 92px 13px 16px;
+  font-family:var(--font-mono);font-size:13.5px;line-height:1.75;color:var(--code-ink);
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent;
+}
+.link-scroll::-webkit-scrollbar{height:5px}
+.link-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:3px}
+.md .linkblock a{
+  display:inline;max-width:none;overflow:visible;background:none;border-radius:0;padding:0;
+  font-family:inherit;font-size:inherit;color:var(--code-ink);text-decoration:none;vertical-align:baseline;
+}
+.md .linkblock a:hover{color:var(--code-ink);text-decoration:underline}
+.md .kicker{font-family:var(--font-sans);font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 12px}
+.md h1{font-family:var(--font-serif);font-size:clamp(28px,4.8vw,38px);line-height:1.28;margin:0 0 16px;font-weight:600;letter-spacing:-.01em}
+.md h1::after{content:"";display:block;width:58px;height:2px;background:var(--gold);margin-top:16px;opacity:.75}
+.md h2{font-family:var(--font-serif);font-size:22px;line-height:1.4;margin:38px 0 13px;padding-top:6px;font-weight:400;letter-spacing:-.01em}
+.md h2:first-of-type{margin-top:10px}
+.md h3{font-size:16.5px;margin:24px 0 8px;font-weight:600}
+.md p{font-size:15.5px;line-height:1.95;margin:0 0 16px;color:var(--ink2)}
+.md ul,.md ol{margin:0 0 16px;padding-left:22px}
+.md li{font-size:15.5px;line-height:1.9;margin-bottom:7px;color:var(--ink2)}
+.md li::marker{color:var(--accent)}
+.md strong{font-weight:700;color:var(--ink)}
+.md img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:10px 0;background:var(--surface2)}
+.md blockquote{
+  margin:16px 0;padding:14px 16px;border-radius:var(--radius);background:var(--accent-soft);
+  border:1px solid var(--line);font-size:14.5px;line-height:1.8;color:var(--ink2);
+}
+.md blockquote p{margin:0;font-size:14.5px}
+.md blockquote p + p{margin-top:8px}
+.md hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.md table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:14.5px;background:transparent;border:1px solid var(--line);border-radius:12px}
+.md th,.md td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);line-height:1.7;vertical-align:top}
+.md tr:last-child th,.md tr:last-child td{border-bottom:none}
+.md th{color:var(--ink2);font-weight:600;background:var(--surface2)}
+.table-wrap{overflow-x:auto;margin:14px 0 20px}
+.table-wrap table{margin:0}
+.md code{font-family:var(--font-mono);font-size:.88em;background:var(--chip);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.md :not(pre)>code{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:-.3em}
+.md :not(pre)>code::-webkit-scrollbar{height:4px}
+.md :not(pre)>code::-webkit-scrollbar-thumb{background:var(--line2);border-radius:2px}
+/* 例外:doc06《20 个 GitHub 仓库》按刚换完主题时那一刻的渲染——那时还没有行内代码小窗横滑
+   这套后加的改动,行内代码是随正文自然断行的浅色小片:恢复行内流式排版,不 nowrap、
+   不 inline-block、不出小窗滚动条;由 render() 给 #mdView 挂 .orig-doc 类,只在 doc06 生效 */
+.md.orig-doc :not(pre)>code{display:inline;max-width:none;overflow:visible;white-space:normal;vertical-align:baseline}
+/* 代码块统一为截图样式:深色圆角块,复制按钮置于块内右端与代码同行(短块同行、长块固定右上角),
+   代码不换行,超长部分在块内横向滑动;右侧内边距留给按钮,代码不压字 */
+.codeblock{position:relative;margin:12px 0 18px;max-width:100%;background:var(--code-bg);border-radius:var(--radius);overflow:hidden}
+.md td .codeblock{margin:6px 0}
+.md li .codeblock{margin:8px 0 10px}
+.md pre{
+  margin:0;background:transparent;color:var(--code-ink);border-radius:0;padding:13px 92px 13px 16px;overflow-x:auto;
+  font-family:var(--font-mono);font-size:13.5px;line-height:1.75;white-space:pre;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent;
+}
+.md pre::-webkit-scrollbar{height:5px}
+.md pre::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:3px}
+.md pre code{background:none;padding:0;font-size:inherit;color:inherit;white-space:inherit}
+.copy-btn{
+  position:absolute;top:9px;right:10px;z-index:2;flex:none;min-height:32px;padding:5px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+  background:var(--code-btn);color:#f0eee6;font-size:12.5px;cursor:pointer;transition:border-color .18s ease;
+}
+.copy-btn:hover{border-color:rgba(255,255,255,.55)}
+
+/* apk download + file card (rendered under the markdown) */
+.dl-card{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:18px 0 8px;text-align:center;transition:background-color .18s ease,border-color .18s ease}
+.dl-card:hover,.file-card:hover{background:var(--card-hover);border-color:var(--line2)}
+.dl-card .size{font-family:var(--font-serif);font-size:30px;font-weight:400;margin:4px 0 2px}
+.dl-card .sub{color:var(--ink3);font-size:13px;margin-bottom:14px}
+.dl-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 28px;border-radius:999px;
+  background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15.5px;text-decoration:none;border:none;
+  transition:background-color .18s ease;
+}
+.dl-btn:hover{background:var(--accent-hover);color:var(--accent-ink)}
+.pwd-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pwd-row .pwd{font-family:var(--font-mono);font-size:19px;letter-spacing:.25em;background:var(--chip);border-radius:10px;padding:6px 14px 6px 18px}
+.pwd-copy{min-height:38px;padding:6px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font-size:13.5px;transition:background-color .18s ease}
+.pwd-copy:hover{background:var(--surface2)}
+.file-card{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:14px 0;transition:background-color .18s ease,border-color .18s ease}
+.file-card .fname{font-family:var(--font-mono);font-size:16px;font-weight:700;word-break:break-all}
+.file-card .fmeta{color:var(--ink3);font-size:13.5px;margin-top:5px;line-height:1.7}
+
+.pager{display:flex;gap:10px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
+.pager button{
+  flex:1;padding:13px 15px;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  color:var(--ink);text-align:left;font-size:14px;line-height:1.5;
+  transition:border-color .18s ease,background-color .18s ease;
+}
+.pager button:hover{border-color:var(--accent);background:var(--surface2)}
+.pager button small{display:block;color:var(--ink3);font-size:12px}
+.pager button.next{text-align:right}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager button:disabled:hover{border-color:var(--line)}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);
+  padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- restrained Claude-style motion: soft fades, slight rise ---------- */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes riseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.topbar,.layout{animation:fadeIn .5s ease both}
+.reader-inner.page-enter{animation:riseIn .45s cubic-bezier(.22,.61,.36,1) both}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important} }
+
+/* mobile: sidebar is a fixed drawer, always on top of the scrolling reader */
+@media (max-width:820px){
+  .sidebar{
+    position:fixed;top:0;left:0;height:100dvh;width:min(320px,86vw);flex-basis:auto;z-index:60;
+    box-shadow:0 4px 28px rgba(20,20,19,.35);padding-top:18px;display:none;
+    transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,.24,1);
+  }
+  body.sb-hidden .sidebar{margin-left:0}
+  body.sb-open .sidebar{display:flex}
+  body.sb-in .sidebar{transform:translateX(0)}
+  .reader-inner{padding:24px 18px 60px}
+}
+
+/* ---------- 双页面切换:个人知识库 / 飞书教程(仿飞书布局,沿用知识库风格) ---------- */
+.page-switch{display:flex;flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.page-switch button{border:none;background:none;color:var(--ink2);font-size:13.5px;font-weight:600;padding:6px 16px;min-height:34px;border-radius:999px;transition:background-color .2s ease,color .2s ease;white-space:nowrap}
+.page-switch button.active{background:var(--accent);color:var(--accent-ink)}
+.page-switch button:not(.active):hover{background:var(--surface2);color:var(--ink)}
+@media (max-width:640px){.page-switch button{padding:6px 11px;font-size:12.5px}}
+/* 飞书页大纲侧栏:目录树,配色字体沿用知识库暖米色侧边栏 */
+#feishuSidebar{display:none}
+body.feishu-mode #sidebar{display:none}
+body.feishu-mode #feishuSidebar{display:flex}
+body.sb-hidden.feishu-mode #feishuSidebar{margin-left:calc(var(--sidebar-w) * -1)}
+.fs-doc-title{font-family:var(--font-serif);font-size:17px;font-weight:600;line-height:1.45;color:var(--sb-ink)}
+.fs-doc-meta{font-size:12px;color:var(--sb-ink2);margin-top:5px;line-height:1.7}
+.fs-outline-label{font-family:var(--font-sans);font-size:11.5px;font-weight:600;letter-spacing:.14em;color:var(--sb-ink2);padding:4px 10px 8px}
+.fs-tree{display:flex;flex-direction:column;gap:1px}
+.fs-node{position:relative}
+.fs-link{display:flex;align-items:flex-start;gap:4px;width:100%;text-align:left;border:none;background:none;color:var(--sb-ink2);padding:6px 10px;min-height:34px;line-height:1.55;border-radius:8px;transition:background-color .25s ease,color .25s ease}
+.fs-link:hover{background:var(--sb-hover);color:var(--sb-ink)}
+.fs-link .fs-txt{flex:1;min-width:0}
+.fs-l1{font-size:13.5px;font-weight:700;color:var(--sb-ink);padding-left:10px}
+.fs-l2{font-size:13px;font-weight:600;color:var(--sb-ink);padding-left:24px}
+.fs-l3{font-size:12.5px;padding-left:38px}
+.fs-link.current{background:var(--sb-active);color:var(--sb-accent);font-weight:600}
+.fs-link.current::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:3px;background:#c96f4a}
+.fs-chev{flex:0 0 auto;width:18px;height:18px;margin-top:1px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:var(--sb-ink2);transition:transform .25s ease}
+.fs-node.closed .fs-chev{transform:rotate(-90deg)}
+.fs-children{display:flex;flex-direction:column;gap:1px}
+.fs-node.closed .fs-children{display:none}
+/* 飞书页正文:居中窄栏,标题层级分明 */
+body.feishu-mode .reader-inner{max-width:780px}
+body.feishu-mode .pager{display:none}
+.md a.attach-card{display:flex;align-items:center;gap:10px;padding:14px 16px;margin:6px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);font-size:14.5px;font-weight:600;text-decoration:none;word-break:break-all;transition:background-color .18s ease,border-color .18s ease}
+.md a.attach-card:hover{background:var(--card-hover);border-color:var(--accent);color:var(--ink)}
+.md img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(24,22,17,.88);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lightbox.show{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 12px 44px rgba(0,0,0,.5)}
+@media (max-width:820px){
+  #feishuSidebar{position:fixed;top:0;left:0;height:100dvh;width:min(320px,86vw);flex-basis:auto;z-index:60;box-shadow:0 4px 28px rgba(20,20,19,.35);padding-top:18px;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,.24,1)}
+  body.feishu-mode #feishuSidebar{display:none}
+  body.feishu-mode.sb-open #feishuSidebar{display:flex}
+  body.feishu-mode.sb-in #feishuSidebar{transform:translateX(0)}
+  body.sb-hidden.feishu-mode #feishuSidebar{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="知识库目录">
+    <div class="sb-brand">
+      <div class="sb-brand-row">
+        <div class="seal" aria-hidden="true"><i></i><i></i><i></i><span class="seal-txt"><b>01</b><small>VOL · 特刊</small></span></div>
+        <div>
+          <div class="sb-title">个人知识库</div>
+          <div class="sb-sub">飞书教程 · 单篇归档</div>
+        </div>
+      </div>
+      <div class="masthead" aria-hidden="true">Personal Archive — Special Issue</div>
+      <div class="signature" aria-hidden="true">Knowledge</div>
+    </div>
+    <div class="nav-scroll" id="navScroll">
+      <div class="group" data-group>
+        <button class="group-head" data-group-toggle><span class="chev">▾</span>飞书文档</button>
+        <div class="group-items">
+          <div class="nav-wrap toc-open">
+            <button class="nav-item active" id="kbDocItem"><span class="num">01</span><span class="t">Muse零基础注册教程<small>飞书原文 · 18 图 / 21 附件</small></span></button>
+            <div class="toc" id="kbToc"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sb-footer" aria-hidden="true">
+        <div class="sb-footer-line">Personal Knowledge Archive</div>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="sidebar" id="feishuSidebar" aria-label="飞书教程大纲">
+    <div class="sb-brand">
+      <div class="fs-doc-title">Muse零基础注册教程</div>
+      <div class="fs-doc-meta">飞书文档 · 18 张配图 · 21 个附件<br>附件点击直接下载，图片点击放大</div>
+      <div class="masthead" aria-hidden="true">Feishu Document — Archive</div>
+    </div>
+    <div class="nav-scroll" id="feishuNavScroll">
+      <div class="fs-outline-label">大纲</div>
+      <div class="fs-tree" id="feishuTree"></div>
+      <div class="sb-footer" aria-hidden="true">
+        <div class="sb-footer-line">Personal Knowledge Archive</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button class="icon-btn" id="sbToggle" aria-label="收起或展开目录" title="收起 / 展开目录">☰</button>
+      <div class="crumb" id="crumb">Muse零基础注册教程</div>
+      <div class="spacer"></div>
+      <div class="page-switch" role="tablist" aria-label="页面切换">
+        <button type="button" id="switchKb" class="active" role="tab" aria-selected="true">知识库风格</button>
+        <button type="button" id="switchFeishu" role="tab" aria-selected="false">飞书风格</button>
+      </div>
+      <span class="topbar-mark" aria-hidden="true">Personal Archive</span>
+    </header>
+    <main class="reader" id="reader">
+      <div class="reader-inner">
+        <article class="md" id="mdView"></article>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true"><img id="lightboxImg" alt="放大查看"></div>
+<div class="toast" id="toast">已复制</div>
+
+<script type="text/markdown" id="md-feishu">
+飞书 · 教程
+
+# Muse零基础注册教程
+
+> **https://www.16688.com.cn/shop/XIAO-MO**  
+> **Muse成品号＋助力**  
+> **复制到手机自带浏览器打开（因为夸克什么的跳转不了支付）**
+> 
+> *成品别着急换绑，容易disconnected，申诉也不好过，先养号，不要频繁切换IP，固定IP。*
+> 
+> 免责声明：***以下教程仅供学习与本地测试，请勿进行传播，请勿用于非法活动***。
+> 
+> 若收录的内容违法违规，请联系我们进行屏蔽链接或删除收录处理。
+
+# 一、关于Muse
+
+## 1.1 产品介绍
+
+🤖 Muse from Meta — AI 智能助手与自动化 Agent
+
+Muse 是面向普通用户的个人AI Agent，核心区别于ChatGPT这类问答模型：它不只是回答问题，而是主动帮你在互联网上完成真实任务，可以自主打开浏览器、填表、查信息、预约、比价、规划行程，App关掉之后还能后台持续跟进任务，有长期记忆，记住你的偏好、目标、历史信息。  
+可以在独立Muse App、WhatsApp里直接对话使用，配套独立安全虚拟机Muse Secure VM隔离你的数据、账号凭证。  
+典型场景：
+
+- 把社交媒体内容整理成清单、行程计划
+- 帮你比价、订酒店、预约咨询、写邮件申诉（就是你之前的工单）
+- 长期目标拆解、持续跟踪进度、到点提醒
+- 跨网站填表、搜集信息、调研
+
+## 1.2 核心优势
+
+> ✨ **提示**
+> - Muse 不只是聊天机器人，更像一个能够实际操作网页、执行任务的 AI Agent。
+> - 真正能自主执行任务（Agent闭环）  
+> 自带独立浏览器环境，能访问网页、操作表单，不是只给文字方案；长任务后台持续跑，不用你一步一步指挥。
+> - 专属安全虚拟机 Secure VM  
+> 你的账号、凭证、隐私数据隔离在独立沙箱；敏感操作（下单、发邮件）必须先征得你同意，全程可查看操作日志，有独立Sentinel安全校验机制，Muse本身看不到你的密码。
+> - 长期记忆、主动感知  
+> 记住你的偏好、忌口、需求，不需要每次重复写上下文；会主动给建议，而不是等你提问。
+> - 原生支持WhatsApp+独立App双入口  
+> 聊天式交互，上手门槛低，不用写复杂提示词。
+> - 内置安全支付链路  
+> 支持Stripe Link一次性虚拟卡，不会泄露真实银行卡信息，带交易保护。
+> - 分层免费额度  
+> 基础日常使用免费，高负载任务才需要付费订阅，也有token充值体系
+
+# 二、有关基础工具
+
+> 使用Muse所具备的基础网络条件
+> 
+> Meta Muse（AI Agent）官方开放国家（截至2026-11-24）  
+> 1. 美国（9.8首发）  
+> 2. 加拿大（9.18）  
+> 3. 日本（10.23）  
+> 4. 新加坡（10.27）  
+> 5. 澳大利亚（11.17）  
+> 6. 英国（11.23最新开放）
+
+## 2.1 魔法订阅
+
+因为特殊原因这部分删除
+
+## 2.2 Muse软件包
+
+**📱 下载地址：**
+
+- Google Play：  
+Android 下载  
+
+https://play.google.com/store/apps/details?id=com.facebook.aura
+
+- App Store：  
+iOS 下载
+
+https://apps.apple.com/us/app/muse-from-meta/id6760173601
+
+- Uptodown 备用下载：  
+Android 备用下载
+
+https://com-facebook-aura.en.uptodown.com/android
+
+-  网页入口：  
+Muse 官网
+
+https://muse.ai/
+
+# 三、注册教程
+
+## 3.1 图文教程
+
+### 3.1.1 文字教程（详细但是不好看）
+
+https://526900.pages.dev/p/rnjHzQZb
+
+1 多方式必通Muse年龄认证，不必卡提交visa页面。  
+准备一个测试用的outlook或者gmail邮箱，先别用自己常用的。  
+步骤一:打开https://shifter.io/cn/web-proxy （以真实住宅ip访问任意网站）  
+步骤二:选择US节点（其他节点主包不知豆可不可以）  
+步骤三:访问muse.ai（会弹出人机验证，点击后会加载很长时间，耐心等待）  
+步骤四:输入准备好的邮箱进行Continue，输入邮箱收到的验证码（这两步也会加载很长时间）  
+步骤五:进入muse首页，但是点击不了，等待弹出年龄认证。  
+有四个选项  
+①ID Card （点进去会有护照和驾驶证两个入口）  
+②Visa  
+③Instagram  
+④FaceBook
+
+![教程配图](feishu/images/img01.jpg)
+
+  
+按需选择  
+  
+上传图片类的一定要拍清楚，主包前两次拍得不清楚没有过，这个是可以重复提交的  
+  
+主包选的护照，驾驶证没试  
+  
+2 主包的邀请码（设置→兑现推荐码）  
+两个都能用  
+  
+XX96JC（29次）  
+  
+8XPOPY（30次）  
+  
+3 免费领token TG机器人  
+  
+进入后进行人机验证或者加入频道验证，然后绑定自己的邀请码就可以领免费token了  
+  
+• 通过下面主包的专属链接受邀：加入后获得免费token  
+  
+1️⃣非官方  
+（有人说通过非官方机器人刷token会有概率风控，主包也不知豆真假，自行测试）  
+所有机器人都有邀请新人获得token功能  
+部分机器人有签到功能，不想邀请人也可肝签到  
+  
+🎁3B  
+https://t.me/sondevstorebot?start=ref_6526376307  
+  
+🎁1B  
+  
+https://t.me/MusePromoteBot?start=ref_6526376307  
+  
+🎁1B or 成品号✖1  
+https://t.me/TunVN_PreHub_bot?start=https://t.me/TunVN_PreHub_bot?start=ref6526376307ref6526376307  
+  
+🎁3B  
+https://t.me/satudigitalbot?start=ref_6526376307  
+  
+🎁3B or 成品号✖1  
+https://t.me/satudigitalbot?start=ref_6526376307  
+  
+🎁成品号✖1  
+https://t.me/bz77bot
+
+  
+🎁4B  
+https://t.me/KeyCraftShopBot?start=REF-B4C3DE93  
+  
+  
+  
+2️⃣官方  
+  
+🎁0B  
+https://t.me/museinvite_bot?start=ref_CWEJ_mG4DUKDFsNo  
+这个是muse官方邀请方式，这个比较稳妥，虽然刚进去没有免费的可以领，但是可以通过生成的专属链接邀请人来获得免费token
+
+### 3.1.2 精美pdf（好看但是不详细）
+
+[📎 muse年龄验证.pdf · 2.5 MB · 点击下载](feishu/attachments/muse%E5%B9%B4%E9%BE%84%E9%AA%8C%E8%AF%81.pdf)
+
+# 四、玩法
+
+## 4.1 空间玩法
+
+### 4.1.1 超级羊毛空间
+
+![教程配图](feishu/images/img02.jpg)
+
+[📎 Muse空间之超级羊毛空间.md · 162 KB · 点击下载](feishu/attachments/Muse%E7%A9%BA%E9%97%B4%E4%B9%8B%E8%B6%85%E7%BA%A7%E7%BE%8A%E6%AF%9B%E7%A9%BA%E9%97%B4.md)
+
+### 4.1.2 个人工作台
+
+![教程配图](feishu/images/img03.jpg)
+
+[📎 Muse空间之个人工作台.md · 95 KB · 点击下载](feishu/attachments/Muse%E7%A9%BA%E9%97%B4%E4%B9%8B%E4%B8%AA%E4%BA%BA%E5%B7%A5%E4%BD%9C%E5%8F%B0.md)
+
+### 4.1.3 3D房屋空间
+
+![教程配图](feishu/images/img04.png)
+
+**开源地址：**
+
+https://github.com/Jrximey/3d-house-space
+
+至于这个有什么用。
+
+花里胡哨，情绪价值。
+
+工作、团队可视化。
+
+1.可以再让Muse做个小人，实时同步Muse状态，不同工作状态小人在不同位置，有不同动作。
+
+2.各个物品里面都是模块化的，可以单独再优化、组合、调整。比如组装做个办公室，让Muse调用的其他ai也能出现在办公室里，形成一个可视化团队，调研部、研发部…………。
+
+当然，家具什么的，不只是只有这些，因为我也参考了几个开源项目。
+
+[📎 AI办公室可参考开源项目(1).md · 11 KB · 点击下载](feishu/attachments/AI%E5%8A%9E%E5%85%AC%E5%AE%A4%E5%8F%AF%E5%8F%82%E8%80%83%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%281%29.md)
+
+### 4.1.4 个人知识库
+
+![教程配图](feishu/images/img05.png)
+
+**开源地址：**
+
+**https://jrximey.github.io/personal-knowledge-base/**
+
+**提示词：**
+
+[📎 Muse空间之个人知识库(1).md · 85 KB · 点击下载](feishu/attachments/Muse%E7%A9%BA%E9%97%B4%E4%B9%8B%E4%B8%AA%E4%BA%BA%E7%9F%A5%E8%AF%86%E5%BA%93%281%29.md)
+
+### 4.1.5 视频提示词库
+
+![教程配图](feishu/images/img06.jpg)
+
+**复刻包：**
+
+[📎 Muse空间之视频提示词总库-复刻包.zip · 10.4 MB · 点击下载](feishu/attachments/Muse%E7%A9%BA%E9%97%B4%E4%B9%8B%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%80%BB%E5%BA%93-%E5%A4%8D%E5%88%BB%E5%8C%85.zip)
+
+### 4.1.6 前端提示词库
+
+![教程配图](feishu/images/img07.png)
+
+**开源地址：**
+
+https://jrximey.github.io/prompt-space/
+
+包含网页、应用、动态背景
+
+用以解决AI品味差、AI味道重的问题
+
+## 4.2 接入其他软件    
+
+### 4.2.1 接入微信
+
+![教程配图](feishu/images/img08.jpg)
+
+[📎 Muse接入微信（harness提速）.pdf · 779 KB · 点击下载](feishu/attachments/Muse%E6%8E%A5%E5%85%A5%E5%BE%AE%E4%BF%A1%EF%BC%88harness%E6%8F%90%E9%80%9F%EF%BC%89.pdf)
+
+![教程配图](feishu/images/img09.jpg)
+
+## 4.3 整理谷歌邮箱
+
+![教程配图](feishu/images/img10.jpg)
+
+## 4.4 视频提示词（仅供参考）
+
+[📎 01-狂野飙车视频提示词.md · 4 KB · 点击下载](feishu/attachments/01-%E7%8B%82%E9%87%8E%E9%A3%99%E8%BD%A6%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D.md)
+
+[📎 02-黄昏氛围感视频提示词.md · 2 KB · 点击下载](feishu/attachments/02-%E9%BB%84%E6%98%8F%E6%B0%9B%E5%9B%B4%E6%84%9F%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D.md)
+
+[📎 03-湖边电影感氛围视频提示词.md · 4 KB · 点击下载](feishu/attachments/03-%E6%B9%96%E8%BE%B9%E7%94%B5%E5%BD%B1%E6%84%9F%E6%B0%9B%E5%9B%B4%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D.md)
+
+[📎 04-滑雪视频提示词.md · 3 KB · 点击下载](feishu/attachments/04-%E6%BB%91%E9%9B%AA%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D.md)
+
+[📎 05-穿越机风景视频提示词.md · 2 KB · 点击下载](feishu/attachments/05-%E7%A9%BF%E8%B6%8A%E6%9C%BA%E9%A3%8E%E6%99%AF%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D.md)
+
+[📎 06-策马奔腾视频提示词.md · 1 KB · 点击下载](feishu/attachments/06-%E7%AD%96%E9%A9%AC%E5%A5%94%E8%85%BE%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D.md)
+
+[📎 07-热带火车分镜视频脚本提示词.md · 5 KB · 点击下载](feishu/attachments/07-%E7%83%AD%E5%B8%A6%E7%81%AB%E8%BD%A6%E5%88%86%E9%95%9C%E8%A7%86%E9%A2%91%E8%84%9A%E6%9C%AC%E6%8F%90%E7%A4%BA%E8%AF%8D.md)
+
+[📎 08-日本武士视频提示词.md · 3 KB · 点击下载](feishu/attachments/08-%E6%97%A5%E6%9C%AC%E6%AD%A6%E5%A3%AB%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D.md)
+
+[📎 09-黄昏跟拍视频提示词.md · 2 KB · 点击下载](feishu/attachments/09-%E9%BB%84%E6%98%8F%E8%B7%9F%E6%8B%8D%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D.md)
+
+[📎 10-黑伞变装视频提示词.md · 3 KB · 点击下载](feishu/attachments/10-%E9%BB%91%E4%BC%9E%E5%8F%98%E8%A3%85%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D.md)
+
+[📎 11-人物写实视频提示词.md · 4 KB · 点击下载](feishu/attachments/11-%E4%BA%BA%E7%89%A9%E5%86%99%E5%AE%9E%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E8%AF%8D.md)
+
+收集来源：抖音@Eyiyyds  32332630y
+
+## 4.5 Vibcoding开源集1（来自抖音号：TXCNRBY）
+
+### 4.5.1星月夜
+
+《星月夜》（The Starry Night），是[荷兰](https://baike.baidu.com/item/%E8%8D%B7%E5%85%B0/190469?fromModule=lemma_inlink)[后印象派](https://baike.baidu.com/item/%E5%90%8E%E5%8D%B0%E8%B1%A1%E6%B4%BE/785236?fromModule=lemma_inlink)画家[文森特·梵高](https://baike.baidu.com/item/%E6%96%87%E6%A3%AE%E7%89%B9%C2%B7%E6%A2%B5%E9%AB%98/349237?fromModule=lemma_inlink)于1889年6月，在[法国](https://baike.baidu.com/item/%E6%B3%95%E5%9B%BD/1173384?fromModule=lemma_inlink)[圣雷米](https://baike.baidu.com/item/%E5%9C%A3%E9%9B%B7%E7%B1%B3/9946507?fromModule=lemma_inlink)精神病院治疗期间创作的一幅[布面油画](https://baike.baidu.com/item/%E5%B8%83%E9%9D%A2%E6%B2%B9%E7%94%BB/10888349?fromModule=lemma_inlink)，画作尺寸为73厘米×92厘米，现藏[纽约现代艺术博物馆](https://baike.baidu.com/item/%E7%BA%BD%E7%BA%A6%E7%8E%B0%E4%BB%A3%E8%89%BA%E6%9C%AF%E5%8D%9A%E7%89%A9%E9%A6%86/7580118?fromModule=lemma_inlink)，是梵高最具代表性的作品之一。2017年12月8日，以本作为灵感的全手绘油画电影《[至爱梵高·星空之谜](https://baike.baidu.com/item/%E8%87%B3%E7%88%B1%E6%A2%B5%E9%AB%98%C2%B7%E6%98%9F%E7%A9%BA%E4%B9%8B%E8%B0%9C/22220722?fromModule=lemma_inlink)》在中国上映。( [7])( [12-13])
+
+![教程配图](feishu/images/img11.png)
+
+推荐把向日葵源码一起给ai，复刻效果说不定更好
+
+**演示地址：**
+
+**源码：**
+
+📄 《发视频爆了记得艾特主播，主播只想要点视频点赞收藏》（飞书文档）
+
+**提示词：**
+
+```Plain Text
+请从空目录直接制作一个能在浏览器里走进去的互动油画《星月夜》。使用公开原画和代码自行完成，直到交付能双击打开的「星月夜.html」。面向第一次打开它的人。你有文件和浏览器工具就直接创建、运行、试玩和修正，最后给成品。对方只需要拿到这一个文件。
+
+【01　打开时应该看到什么】
+
+打开网页，先看到一整幅已经画完的夜景。左下方一株近乎黑色的柏树拔起，枝梢像压紧的火焰刺进天空。右上角的弯月裹在黄光里。中央一条蓝白色长流带翻卷，山脊横在村后，教堂的尖顶细细地穿过屋群。第一眼认出梵高，第二眼才察觉云带里的每一笔都在向前走。屏幕下方有一位很小的旅人。按住前进，他从柏树旁走向村庄。走近时才看清柏枝里的蓝绿、瓦片的走向、窗框遮住的暖光。树梢可以一棵接一棵被点亮。
+
+做到三件能分别验收的事：停下来是一幅画，走起来是一个有纵深的地方，点树会让这个地方发生一段看得懂的变化。三件都要出现在同一个实时场景里。
+
+【02　锁定哪一幅原画】
+
+唯一的构图依据是 Vincent van Gogh 1889 年在圣雷米创作的 The Starry Night，纽约现代艺术博物馆藏，馆藏号 472.1941，画幅宽高约 92.1∶73.7。先打开真实原画，核对左侧柏树、右上弯月、中左亮星、云涡、山脊及教堂之间的位置。用缩到手掌大小的原画检查大色块，再放大看柏树、星晕和屋顶各自的用笔。
+
+馆藏页 https://www.moma.org/collection/works/79802
+可下载图版 https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg
+
+取一份能辨认笔触的原画图版，保留比例、色彩和朝向。它只用于开发时对照，以及用户主动打开的“看原画”。漫游画面里能看到的天、树、山、村、道路和旅人全部实时绘制。不把原画映射到天球、地面或立片，不用生成图片、视频背景、整屏油画滤镜代替场景。若制作环境取不到图版，照常完成漫游，把查看入口明确写为“打开馆藏原画”，链接馆藏页，并在交付时说明这项离线限制。
+
+【03　先确定机位，再向四周延伸】
+
+设置一个固定的“原画机位”。镜头从略高的坡地望向村子，开工时先放五块剪影：近柏、村庄、山脊、云涡、月亮。按原画比例取景，对照剪影的位置和大小，移动场景里的对象，直到这五块在正确的位置彼此遮挡，再开始画细节。柏树应有压在村庄和天幕前面的重量。教堂从屋群里长出来。原画机位用完整画幅，宽屏和竖屏都保留左右地标。
+
+从这个机位向画框外继续画。一条可走的环线从柏树坡出发，经过树根和石墙，沿花草夹着的小径下坡，穿过村口两屋之间的窄处，再沿矮墙走上能回望村庄的坡肩，最后绕回柏林。建议步行一圈约 60–90 秒。用树干与远山的视差、拐弯后露出的窗和回望时处在另一侧的教堂表现距离。别靠拉长一条空路凑时长。站在林边、村口、坡肩，能分别认出自己到了哪里。回头、横移、抬头、低头和沿边界走都有内容。路走不到的地方，用密林、地形或石墙自然收住。
+
+【04　笔触怎样长在物体上】
+
+可以用简化几何确定空间位置、表面方向、遮挡和碰撞。观众看到的轮廓与材质，主要由附着在这些表面上的彩色笔触构成。为每一笔保留位置、朝向、长度、宽度、颜色与固定种子。镜头移动时，墙上的那一笔仍然留在同一块墙上。
+
+每个大物体先铺有色底，再用成束的主笔交代体积，最后用少量细笔提边和提亮。笔尖收窄，笔肚稍厚，边缘偶尔分叉、露底或擦出平行鬃毛痕。相邻几笔应像同一次蘸色画出来的，有长短、压力和颜料渐薄的变化。允许局部结成厚色块，暗处也要透得出底色。避免均匀胶囊、满屏矩形碎片和对每一个像素等量撒粒子。
+
+分别设计这些笔法：
+
+· 天空用长流线组织成束的短笔，笔尖沿流线切向。亮带边缘让邻近的暗蓝几笔一起折回，厚度才看得出来。
+· 柏树从树根到树梢分出几股主势。有的枝束向上急挑，有的向外翻再收拢，端部参差。用近黑蓝绿压出整体，钴蓝在转折处露出，少量橄榄色接星光。树根要抓住坡土，从旁边看得见枝束间的空隙。
+· 山脊的长笔顺山势起伏，暗面成片，亮笔集中在迎天的一侧。远岭的边、色差和纹理都比近坡弱。
+· 屋顶沿坡面斜排短笔，墙面用竖笔与横擦，窗内暖色留出深色窗框。路面沿脚下的去向铺笔，转弯处笔向也转，石墙拐角处跟随石块换方向。
+· 草和花从具体的根部成簇生长。旅人的衣摆、帽檐也使用同一画法。近景允许看见笔毛，远村优先保住屋顶和树冠的整体轮廓。
+
+先从原画取群青、钴蓝、青蓝、蓝绿、黄赭、柠檬黄与少量暖白作母色。参考起调色可用深蓝 #182943、群青 #294981、钴蓝 #4779AD、浅蓝灰 #84AAC2、柏绿 #233832、赭黄 #BF9145、月黄 #E9C55E、奶白 #F2DE9D，最后以取得的图版校色。这些是起始色。夜空里要保留能透气的冷蓝，暖白留给少数最亮的笔，村庄的亮度要托住天空。
+
+【05　天空要像颜料一直在走】
+
+这一项单独调。先画静止时就成立的天幕，再让它动。建立环绕观察者的远天空。原画机位正前方细排主云带、主涡、次级卷曲、月晕和星晕；侧后方顺着同一片风势延展，避免转身再遇见一份相同的月亮和主涡。
+
+先画几条有层次的长曲线。主带从左向画心推进，在主涡处向内卷，外层绕过去，再接入右侧的流带。其余带有长的、平缓的，也有短促的折回。相邻笔迹总体同向，疏密、宽度和曲率随位置变化。涡眼周围笔短而密，两条流带之间可以留出深蓝的安静区。弯月保持弧形外轮廓，亮星各有大小；星晕用断续的乳黄、浅蓝、灰绿短弧逐层围出来。
+
+动画用“沿曲线走过的距离”驱动。可用 s = (起始距离 + 局部速度 × 时间) mod 曲线长度，再由弧长查出这一笔的位置与切线。开放曲线两端用错开的淡入淡出接续。每一笔经过转弯时同时改变位置和朝向。背景底色稳定，主带匀慢前进，涡心比外围略快，星晕缓缓顺弧转动，月亮、星心和大涡的中心留在它们各自的位置。天空持续运动，但山和屋顶守得住，观众才有参照。
+
+专门盯住主涡外侧一束浅蓝笔看 8 秒。它应当向前、入弯、绕出。若它原地左右摆，若整片天空像一张贴纸在平移，若所有星一起明暗呼吸，或每帧随机刷新产生雪花闪烁，就回去改流线、速度与种子。尤其不要把来回摆动的 sin(time) 当成前进距离。
+
+【06　走路、风和光】
+
+采用第三人称跟随。旅人小而清楚，给天空、树和村子留足画幅。走和跑的步幅不同，脚掌落在坡面上。镜头跟随有轻微缓动，靠近树干和墙角会避让。在村口钻过屋角时，允许短时收近镜头，离开再恢复。人在起步、停住、转身时，肩和衣摆有少量惯性。
+
+常风依次经过近草、较低的侧枝和高处枝梢。同一棵树的根与主干稳定，越到末梢反应越明显。偶尔有一阵较大的风从坡的一边传到另一边，先压草再过树冠，最后衣摆回落。窗光各自微弱变化，照亮门框近旁几笔。地面按材质回应脚步：泥路轻扬土色，草丛可短暂伏倒，石板脚下保持干净。这些变化要比天上的主流带安静。
+
+【07　核心互动“引星点树”】
+
+让第一次打开的人能直接点一棵看得见的柏树。按 E 或点“引星”时，选视线前方合理距离内的可见树。点击树冠、树干都应命中同一棵。手指拖动是环顾，轻点才施放。隔墙和被完整遮住的树不被选中。
+
+一次成功的引星要读得出四个瞬间：
+
+1. 旅人抬手，掌边聚起两三笔暖金。视线可以找到起点。
+2. 光从手边落向小径，沿草尖和地面掠到所选树根。路上短暂擦亮几簇草，让人看出光去了哪里。
+3. 一道较亮的笔沿树干分叉爬升，大枝先亮，枝梢晚一点接上。到顶时几束蓝绿叶笔翻出淡金边，露出树冠原有的形状。
+4. 余光停留约四到六秒，再从细枝向树心退去，树重新融入夜色。
+
+在第一棵仍亮时点第二棵，从两棵树真正的冠顶之间接出一条略有弧度的金色笔迹。一小段亮笔沿弧走完，第二棵树接着亮；连续点第三棵可在空间里画出一小段星路。换一个角度仍能看见弧跨过树间的距离。反复点同一棵只延续余光，点空地不会误选远树。让成功反馈来自手、地面、树和两处枝梢本身。不要用积分弹窗或一团遮满屏幕的烟花替代这个过程。
+
+【08　原画对照和操作】
+
+P 或“名画同帧”先展示真实原画，附画名、作者、年代、馆藏和来源。点“看实时复刻”切到固定原画机位，天空回到约定相位，暂时收起旅人和玩家留下的金弧。原画与实时复刻用同一块显示区域、同一画幅，方便来回切换，看柏尖、月亮和教堂究竟差在哪里。退出时恢复进入前的地点、朝向、镜头距离和互动状态。
+
+桌面用 WASD 或方向键行走，Shift 奔跑，拖动环顾，滚轮调节镜头距离，点树或按 E 引星，P 对照，Esc 返回。手机左侧滑动行走、右侧拖动环顾、轻点树引星。操作区收在右侧边缘，鼠标靠近或触屏点开才展开；首次只短暂提示“拖动环顾 · 点树引星”。让人一打开就看到画。支持浏览器缩放和横竖屏切换。
+
+【09　可携带的实现】
+
+优先用 WebGL2 或 Three.js 合并绘制笔触。相同笔形共享几何与材质，笔触位置和色差用固定种子生成，例如 188906。天空分城镇上空、山后和侧后方的笔带，地景按远近分批；先保证近柏、主云涡和可交互的枝梢清楚。降低画质时优先合并远处细笔和缩减像素密度。运动速度使用实际时间步长，30 帧和 60 帧下划过同一段天空所需的时间应接近。标签页切回来时避免把暂停时间一次性加入动画。
+
+成品只有一个 HTML。若使用第三方库，在制作时取用并内联，保留必要署名。原画对照图用合适尺寸嵌入。着色器、笔刷、人物和交互所需数据全部随文件提供。普通用户无需安装依赖、启动服务器、下载模型、登录或填写密钥。打开这幅画不会出现作品合集或其它选题。对于只能回复文字的环境，输出完整可保存的 HTML，不留省略号、占位函数或“其余代码同上”。
+
+【10　交付前实际试玩】
+
+① 打开独立 HTML，断网刷新。能看到画面，走到村口，点亮树，再进入和退出原画对照。
+
+② 在原画机位先缩小看轮廓，再放大看笔向。柏树、主云涡、月亮、山线与教堂应能逐一对应。若一眼只像普通蓝色森林，优先修柏树剪影和云带走向。
+
+③ 原地看天 8 秒，再横走 10 秒。前者能辨认一束笔走过弯道；后者能看见草、近柏、屋顶、远山产生不同程度的遮挡和视差。
+
+④ 从坡地步行到村口并绕回，检查近看、侧看和回头。至少实际走过一个树根旁和一处屋角，确认人物、笔触与镜头都不穿过去。
+
+⑤ 在同一镜头里先点一棵树，等光到顶，再点相邻树。能看清光从哪来、落在哪个树根、沿谁的枝条上去、怎样越过树冠、何时退去。站远一点再试一次。
+
+⑥ 用窄屏试玩一次。手指拖动画面不会连续误触发引星，松手后能轻点命中树，再关掉对照回到之前的位置。
+
+交付时把可打开的 HTML 放最前，再用三句话写清怎么走、怎么点树、怎么看原画。若有浏览器录制能力，附一段 12–18 秒真实运行预览：先停一下看天空流动，走过近柏，连续点亮两棵树，最后切到真实原画。预览来自同一份交付 HTML。只列实际跑过的检查，帧率只报实测值。优先把这幅画和它的互动做完整。
+
+复刻质感参考：https://37no25shr4zl74a5zta.traesite.cn/
+```
+
+### 4.5.2 海绵宝宝
+
+源码：
+
+📄 《海绵宝宝html开源》（飞书文档）
+
+![教程配图](feishu/images/img12.png)
+
+已更新一个skill在里面 我直接把笔触+天空写进这个skill
+
+笔刷到星空代码全在里面了！
+
+大家网上下skill可以扫描一下有没有问题，不要乱安装skill，主播的欢迎大家拿ai扫。
+
+安装也是给ai安装即可
+
+[📎 starry-night-world.skill · 4.1 MB · 点击下载](feishu/attachments/starry-night-world.skill)
+
+![教程配图](feishu/images/img13.png)
+
+### 4.5.3 小飞机开源
+
+📄 《cc的网站》（飞书文档）
+
+![教程配图](feishu/images/img14.png)
+
+### 4.5.4 水立方
+
+https://37o8khlg8ww9metsogh.traesite.cn/
+
+![教程配图](feishu/images/img15.png)
+
+群友用skill的复刻效果！
+
+- Gemini
+
+作者：长按复制此条消息，打开抖音搜索，查看TA的更多作品。 https://v.douyin.com/Y6ZzI48UWk4/
+
+![教程配图](feishu/images/img16.png)
+
+我用minimax 复刻效果:
+
+![教程配图](feishu/images/img17.png)
+
+ 
+
+## 4.6 无限画布
+
+### 4.6.1 电脑端（BeefTV画布）
+
+**基于muse2api反代，反代有风险，使用需谨慎，勿用主力号**
+
+项目包：
+
+[📎 无限画布项目包.zip · 184.1 MB · 点击下载](https://github.com/Jrximey/infinite-canvas-package/releases/download/v1/infinite-canvas-package.zip)
+
+基于原作者解决了网络问题与视频取回问题。
+
+具体跑通，让你的Agent配置
+
+画布怎么用，自行探索。
+
+配置教程（以下需要人工操作一下）：
+
+[📎 压缩包说明与有关配置.html · 2.0 MB · 点击下载](feishu/attachments/%E5%8E%8B%E7%BC%A9%E5%8C%85%E8%AF%B4%E6%98%8E%E4%B8%8E%E6%9C%89%E5%85%B3%E9%85%8D%E7%BD%AE.html)
+
+**如果有遮挡问题，把窗口拉大就能看到打开账号管理页。**
+
+![教程配图](feishu/images/img18.png)
+
+附🔗（包里面全都下好了）：
+
+muse2api官网：
+
+https://github.com/czg86389-hub/muse2api
+
+BeefTV官网：
+
+https://beeftv.app/
+
+原作者：  
+https://www.douyin.com/jingxuan?modal_id=7714340671745740058
+
+### 4.6.2 Muse空间版（与上面那个不一样）
+
+来源抖音号：37591809751
+
+我用夸克网盘给你分享了「无限画布-v4-一键安装包」，点击链接或复制整段内容，打开「夸克APP」即可获取。
+
+/\~ae843cyhsU\~:/
+
+链接：https://pan.quark.cn/s/5f437c0366e9
+
+## 4.7 Pojia
+
+https://526900.pages.dev/p/9amJ8MuS
+
+整理自一个大佬的帖子
+
+能力有限
+
+一般情况下文字效果比较好
+
+图片视频比较难（还不如本地部署ComfyUI，这个网上教程也很多）
+
+大部分权限在Meta手中
+
+具体效果因号而异
+
+目前仍有效
+
+其他方法自行在论坛检索
+
+群里不解答这个，现在AI比较聪明，如果遇到问题，让其他AI帮你解答，自行研究。
+</script>
+
+<script>
+(function(){
+  var mdView = document.getElementById("mdView");
+  var reader = document.getElementById("reader");
+  var current = "feishu";
+  function getSource(){
+    var el = document.getElementById("md-feishu");
+    var lines = el.textContent.replace(/^\n+/, "").split("\n");
+    if (lines.length && lines[0].indexOf("·") !== -1 && lines[0].length < 30) lines.shift();
+    while (lines.length && lines[0].trim() === "") lines.shift();
+    return lines.join("\n");
+  }
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 1600);
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ showToast("已复制"); }, function(){ showToast("复制失败，请长按选择"); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast("已复制"); }
+      catch (e) { showToast("复制失败，请长按选择"); }
+      document.body.removeChild(ta);
+    }
+  }
+  function decorate(){
+    mdView.querySelectorAll("a").forEach(function(a){
+      var href = a.getAttribute("href") || "";
+      if (/^feishu\/attachments\//.test(href) || href.indexOf("releases/download/") !== -1) {
+        a.classList.add("attach-card"); a.setAttribute("download", "");
+      }
+    });
+    mdView.querySelectorAll("img").forEach(function(img){
+      img.addEventListener("click", function(){
+        var lb = document.getElementById("lightbox");
+        document.getElementById("lightboxImg").src = img.getAttribute("src");
+        lb.classList.add("show"); lb.setAttribute("aria-hidden", "false");
+      });
+    });
+    mdView.querySelectorAll("pre").forEach(function(pre){
+      if (pre.parentElement.classList.contains("codeblock")) return;
+      var wrap = document.createElement("div"); wrap.className = "codeblock";
+      pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+      var btn = document.createElement("button");
+      btn.className = "copy-btn"; btn.type = "button"; btn.textContent = "复制";
+      btn.addEventListener("click", function(){ copyText(pre.textContent); });
+      wrap.appendChild(btn);
+    });
+    mdView.querySelectorAll("table").forEach(function(t){
+      if (t.parentElement.classList.contains("table-wrap")) return;
+      var w = document.createElement("div"); w.className = "table-wrap";
+      t.parentNode.insertBefore(w, t); w.appendChild(t);
+    });
+    var hi = 0;
+    mdView.querySelectorAll("h1,h2,h3").forEach(function(h){ if (!h.id) h.id = "h-feishu-" + hi; hi++; });
+    mdView.querySelectorAll("a").forEach(function(a){
+      var href = a.getAttribute("href") || "";
+      if (href.charAt(0) === "#") return;
+      if (a.classList.contains("attach-card")) return;
+      a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener");
+      var lwrap = document.createElement("div"); lwrap.className = "codeblock linkblock";
+      var lscroll = document.createElement("div"); lscroll.className = "link-scroll";
+      a.parentNode.insertBefore(lwrap, a); lscroll.appendChild(a); lwrap.appendChild(lscroll);
+      var lbtn = document.createElement("button");
+      lbtn.className = "copy-btn"; lbtn.type = "button"; lbtn.textContent = "复制";
+      lbtn.addEventListener("click", function(){ copyText(href); });
+      lwrap.appendChild(lbtn);
+    });
+    mdView.querySelectorAll("code").forEach(function(code){
+      if (code.parentElement && code.parentElement.tagName === "PRE") return;
+      if (code.closest(".codeblock")) return;
+      var txt = code.textContent.trim(); var url = null;
+      if (/^https?:\/\/\S+$/.test(txt)) url = txt;
+      else if (/^[a-z0-9-]+(\.[a-z0-9-]+)+\/\S+$/i.test(txt)) url = "https://" + txt;
+      if (!url) return;
+      var cwrap = document.createElement("div"); cwrap.className = "codeblock linkblock";
+      var cscroll = document.createElement("div"); cscroll.className = "link-scroll";
+      var na = document.createElement("a");
+      na.href = url; na.target = "_blank"; na.rel = "noopener"; na.textContent = txt;
+      code.parentNode.insertBefore(cwrap, code); cscroll.appendChild(na); cwrap.appendChild(cscroll);
+      var cbtn = document.createElement("button");
+      cbtn.className = "copy-btn"; cbtn.type = "button"; cbtn.textContent = "复制";
+      cbtn.addEventListener("click", function(){ copyText(url); });
+      cwrap.appendChild(cbtn); code.remove();
+    });
+  }
+  /* ---------- self-contained markdown renderer (no external dependency) ---------- */
+  function escapeHtml(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function parseInline(text){
+    var codes = [];
+    text = text.replace(/`([^`\n]+)`/g, function(m, c){
+      codes.push("<code>" + escapeHtml(c) + "</code>");
+      return "\u0001" + (codes.length - 1) + "\u0002";
+    });
+    text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function(m, alt, url){
+      codes.push('<img src="' + escapeHtml(url) + '" alt="' + escapeHtml(alt) + '" loading="lazy">');
+      return "\u0001" + (codes.length - 1) + "\u0002";
+    });
+    text = escapeHtml(text);
+    text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function(m, label, url){
+      return '<a href="' + url + '">' + label + "</a>";
+    });
+    /* 裸 URL(正文里直接写的网址)也自动成链接,与 markdown 链接统一走深色代码块小窗样式;
+       已生成的 HTML 标签整体跳过,避免改动 href 属性 */
+    text = text.replace(/(<[^>]+>)|(https?:\/\/[^\s<>"'()）】，。；：、*`]+)/g, function(m, tag, url){
+      if (tag) return tag;
+      var trail = "";
+      while (url.charAt(url.length - 1) === ".") { trail += "."; url = url.slice(0, -1); }
+      return '<a href="' + url + '">' + url + "</a>" + trail;
+    });
+    text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    text = text.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+    text = text.replace(/(^|[^*\w])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    text = text.replace(/\u0001(\d+)\u0002/g, function(m, n){ return codes[+n]; });
+    return text;
+  }
+
+  function splitRow(r){
+    r = r.trim().replace(/^\|/, "").replace(/\|\s*$/, "");
+    return r.split("|").map(function(c){ return c.trim(); });
+  }
+  function isTableSep(l){
+    return /^\s*\|?[\s:|-]+\|?\s*$/.test(l) && l.indexOf("-") !== -1;
+  }
+  function isBlockStart(lines, i){
+    var l = lines[i];
+    if (/^\s*```/.test(l)) return true;
+    if (/^#{1,6}\s+/.test(l)) return true;
+    if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l)) return true;
+    if (/^\s*>/.test(l)) return true;
+    if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) return true;
+    if (/^\s*\|/.test(l) && i + 1 < lines.length && isTableSep(lines[i + 1])) return true;
+    return false;
+  }
+
+  function listHTML(items){
+    var html = "", cur = null;
+    items.forEach(function(it){
+      var t = it.ordered ? "ol" : "ul";
+      if (t !== cur) {
+        if (cur) html += "</" + cur + ">";
+        html += "<" + t + (it.ordered && it.num && it.num !== 1 ? ' start="' + it.num + '"' : "") + ">";
+        cur = t;
+      }
+      html += "<li>" + it.content + "</li>";
+    });
+    if (cur) html += "</" + cur + ">";
+    return html;
+  }
+
+  function parseMarkdown(src){
+    var lines = src.split("\n");
+    var out = [];
+    var i = 0;
+    function isBlank(l){ return /^\s*$/.test(l); }
+    while (i < lines.length) {
+      var line = lines[i];
+      if (isBlank(line)) { i++; continue; }
+
+      /* fenced code block */
+      if (/^\s*```/.test(line)) {
+        var buf = [];
+        i++;
+        while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) { buf.push(lines[i]); i++; }
+        i++;
+        out.push("<pre><code>" + escapeHtml(buf.join("\n")) + "</code></pre>");
+        continue;
+      }
+      /* heading */
+      var h = line.match(/^(#{1,6})\s+(.*)$/);
+      if (h) {
+        var lvl = h[1].length;
+        out.push("<h" + lvl + ">" + parseInline(h[2].trim()) + "</h" + lvl + ">");
+        i++; continue;
+      }
+      /* horizontal rule */
+      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { out.push("<hr>"); i++; continue; }
+      /* blockquote */
+      if (/^\s*>/.test(line)) {
+        var q = [];
+        while (i < lines.length && /^\s*>/.test(lines[i])) {
+          q.push(lines[i].replace(/^\s*>\s?/, ""));
+          i++;
+        }
+        out.push("<blockquote>" + parseMarkdown(q.join("\n")) + "</blockquote>");
+        continue;
+      }
+      /* table */
+      if (/^\s*\|/.test(line) && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+        var head = splitRow(line);
+        i += 2;
+        var rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i]) && !isBlank(lines[i])) { rows.push(splitRow(lines[i])); i++; }
+        var t = "<table><thead><tr>" + head.map(function(c){ return "<th>" + parseInline(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
+        rows.forEach(function(r){
+          t += "<tr>" + r.map(function(c){ return "<td>" + parseInline(c) + "</td>"; }).join("") + "</tr>";
+        });
+        t += "</tbody></table>";
+        out.push(t);
+        continue;
+      }
+      /* list */
+      var lm = line.match(/^(\s*)([-*+]|(\d+)[.)])\s+(.*)$/);
+      if (lm) {
+        var baseIndent = lm[1].length;
+        var items = [];
+        while (i < lines.length) {
+          var l = lines[i];
+          if (isBlank(l)) {
+            var j = i;
+            while (j < lines.length && isBlank(lines[j])) j++;
+            if (j < lines.length) {
+              var nl = lines[j].match(/^(\s*)([-*+]|\d+[.)])\s+/);
+              var ct = lines[j].match(/^(\s+)\S/);
+              if ((nl && nl[1].length >= baseIndent) || (ct && ct[1].length > baseIndent && items.length)) { i = j; continue; }
+            }
+            break;
+          }
+          var m = l.match(/^(\s*)([-*+]|(\d+)[.)])\s+(.*)$/);
+          if (m) {
+            var ind = m[1].length;
+            if (ind < baseIndent) break;
+            if (ind === baseIndent) {
+              items.push({ ordered: !!m[3], num: m[3] ? parseInt(m[3], 10) : null, content: parseInline(m[4]) });
+              i++; continue;
+            }
+            var sub = [];
+            while (i < lines.length && !isBlank(lines[i])) {
+              var sm = lines[i].match(/^(\s*)\S/);
+              if (sm && sm[1].length > baseIndent) { sub.push(lines[i]); i++; } else break;
+            }
+            if (items.length && sub.length) items[items.length - 1].content += parseMarkdown(sub.join("\n"));
+            continue;
+          }
+          var cm = l.match(/^(\s+)\S/);
+          if (cm && cm[1].length > baseIndent && items.length) {
+            items[items.length - 1].content += " " + parseInline(l.trim());
+            i++; continue;
+          }
+          break;
+        }
+        out.push(listHTML(items));
+        continue;
+      }
+      /* paragraph */
+      var para = [];
+      while (i < lines.length && !isBlank(lines[i])) {
+        if (para.length && isBlockStart(lines, i)) break;
+        para.push(lines[i]);
+        i++;
+      }
+      out.push("<p>" + parseInline(para.join("\n")) + "</p>");
+    }
+    return out.join("\n");
+  }
+
+
+  function headings(){
+    var tmp = document.createElement("div");
+    tmp.innerHTML = parseMarkdown(getSource());
+    var list = [];
+    tmp.querySelectorAll("h1,h2,h3").forEach(function(h, i){
+      list.push({ level: +h.tagName.charAt(1), text: h.textContent.trim(), id: "h-feishu-" + i });
+    });
+    if (list.length && list[0].level === 1) list.shift();
+    return list;
+  }
+  function gotoHeading(id){
+    var t = document.getElementById(id);
+    if (t) {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+    if (window.innerWidth <= 820) closeDrawer();
+  }
+  function buildKbToc(){
+    var toc = document.getElementById("kbToc");
+    headings().forEach(function(hd){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "toc-link toc-l" + hd.level;
+      b.textContent = hd.text; b.setAttribute("data-toc", hd.id);
+      b.addEventListener("click", function(){ gotoHeading(hd.id); });
+      toc.appendChild(b);
+    });
+  }
+  function buildFeishuTree(){
+    var heads = headings();
+    var tree = document.getElementById("feishuTree");
+    var stack = [{ level: 0, children: tree }];
+    heads.forEach(function(hd, idx){
+      var node = document.createElement("div"); node.className = "fs-node";
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "fs-link fs-l" + hd.level;
+      btn.setAttribute("data-fs", hd.id);
+      var hasKids = idx + 1 < heads.length && heads[idx + 1].level > hd.level;
+      btn.innerHTML = '<span class="fs-chev">' + (hasKids ? "▾" : "") + '</span><span class="fs-txt"></span>';
+      btn.querySelector(".fs-txt").textContent = hd.text;
+      btn.addEventListener("click", function(e){
+        if (hasKids && e.target.classList.contains("fs-chev")) { node.classList.toggle("closed"); return; }
+        gotoHeading(hd.id);
+      });
+      node.appendChild(btn);
+      var kids = document.createElement("div"); kids.className = "fs-children";
+      node.appendChild(kids);
+      while (stack.length > 1 && stack[stack.length - 1].level >= hd.level) stack.pop();
+      stack[stack.length - 1].children.appendChild(node);
+      stack.push({ level: hd.level, children: kids });
+    });
+  }
+  function render(mode){
+    var kicker = mode === "feishu" ? "飞书文档 · Muse零基础注册教程" : "01 · 飞书文档";
+    mdView.innerHTML = '<p class="kicker">' + kicker + "</p>" + parseMarkdown(getSource());
+    decorate();
+    reader.scrollTop = 0;
+    var inner = document.querySelector(".reader-inner");
+    inner.classList.remove("page-enter"); void inner.offsetWidth; inner.classList.add("page-enter");
+  }
+  var pageMode = "kb";
+  var switchKb = document.getElementById("switchKb");
+  var switchFeishu = document.getElementById("switchFeishu");
+  function setPageMode(mode){
+    if (mode === pageMode) return;
+    pageMode = mode;
+    document.body.classList.toggle("feishu-mode", mode === "feishu");
+    switchKb.classList.toggle("active", mode === "kb");
+    switchFeishu.classList.toggle("active", mode === "feishu");
+    switchKb.setAttribute("aria-selected", mode === "kb" ? "true" : "false");
+    switchFeishu.setAttribute("aria-selected", mode === "feishu" ? "true" : "false");
+    closeDrawer();
+    render(mode);
+    try { history.replaceState(null, "", mode === "feishu" ? "#feishu" : location.pathname + location.search); } catch (e) {}
+  }
+  switchKb.addEventListener("click", function(){ setPageMode("kb"); });
+  switchFeishu.addEventListener("click", function(){ setPageMode("feishu"); });
+  document.getElementById("kbDocItem").addEventListener("click", function(){ reader.scrollTop = 0; if (window.innerWidth <= 820) closeDrawer(); });
+  document.querySelectorAll("[data-group-toggle]").forEach(function(btn){
+    btn.addEventListener("click", function(){ btn.closest("[data-group]").classList.toggle("closed"); });
+  });
+  var toggle = document.getElementById("sbToggle");
+  var drawerTimer = null;
+  function openDrawer(){
+    clearTimeout(drawerTimer);
+    document.body.classList.add("sb-open");
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add("sb-in"); }); });
+  }
+  function closeDrawer(){
+    if (!document.body.classList.contains("sb-open")) return;
+    document.body.classList.remove("sb-in");
+    clearTimeout(drawerTimer);
+    drawerTimer = setTimeout(function(){ document.body.classList.remove("sb-open"); }, 330);
+  }
+  toggle.addEventListener("click", function(){
+    if (window.innerWidth <= 820) {
+      if (document.body.classList.contains("sb-open")) closeDrawer(); else openDrawer();
+    } else document.body.classList.toggle("sb-hidden");
+  });
+  document.getElementById("scrim").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDrawer(); });
+  document.getElementById("lightbox").addEventListener("click", function(){
+    this.classList.remove("show"); this.setAttribute("aria-hidden", "true");
+  });
+  var spyTick = false;
+  reader.addEventListener("scroll", function(){
+    if (spyTick) return; spyTick = true;
+    requestAnimationFrame(function(){
+      spyTick = false;
+      var limit = reader.getBoundingClientRect().top + 90;
+      var curId = null;
+      mdView.querySelectorAll("h1,h2,h3").forEach(function(h){
+        if (h.id && h.getBoundingClientRect().top <= limit) curId = h.id;
+      });
+      document.querySelectorAll(".fs-link,.toc-link").forEach(function(l){
+        var on = (l.getAttribute("data-fs") || l.getAttribute("data-toc")) === curId;
+        l.classList.toggle("current", on);
+      });
+    });
+  }, { passive: true });
+  buildKbToc();
+  buildFeishuTree();
+  render("kb");
+  if (location.hash === "#feishu") setPageMode("feishu");
+})();
+</script>
+</body>
+</html>
