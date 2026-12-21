@@ -422,6 +422,9 @@ body.feishu-mode .pager{display:none}
   body.feishu-mode.sb-in #feishuSidebar{transform:translateX(0)}
   body.sb-hidden.feishu-mode #feishuSidebar{margin-left:0}
 }
+
+.md a.doc-link{color:#2f6fb2;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.md a.doc-link:hover{color:#1d4e80}
 </style>
 </head>
 <body>
@@ -787,7 +790,7 @@ https://jrximey.github.io/prompt-space/
 
 **源码：**
 
-📄 《发视频爆了记得艾特主播，主播只想要点视频点赞收藏》（飞书文档）
+[📄 发视频爆了记得艾特主播，主播只想要点视频点赞收藏](https://ucnry6k26vky.feishu.cn/wiki/BN4swcMobiKOibk4Q5xcXFz5nWh)
 
 **提示词：**
 
@@ -895,7 +898,7 @@ P 或“名画同帧”先展示真实原画，附画名、作者、年代、馆
 
 源码：
 
-📄 《海绵宝宝html开源》（飞书文档）
+[📄 海绵宝宝html开源](https://ucnry6k26vky.feishu.cn/wiki/Kuw0wFk6UiPOpzkUlPfcI0wlnGc)
 
 ![教程配图](feishu/images/img12.png)
 
@@ -913,7 +916,7 @@ P 或“名画同帧”先展示真实原画，附画名、作者、年代、馆
 
 ### 4.5.3 小飞机开源
 
-📄 《cc的网站》（飞书文档）
+[📄 cc的网站](https://ucnry6k26vky.feishu.cn/wiki/SPLFwUTyDi5kDzkmZsDcP5Unnoc)
 
 ![教程配图](feishu/images/img14.png)
 
@@ -1073,6 +1076,8 @@ https://526900.pages.dev/p/9amJ8MuS
       if (href.charAt(0) === "#") return;
       if (a.classList.contains("attach-card")) return;
       a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener");
+      /* 带文字的内含链接(飞书 cite、百科等)保持行内可点击,不包深色块 */
+      if (a.textContent.trim() && a.textContent.trim() !== href) { a.classList.add("doc-link"); return; }
       var lwrap = document.createElement("div"); lwrap.className = "codeblock linkblock";
       var lscroll = document.createElement("div"); lscroll.className = "link-scroll";
       a.parentNode.insertBefore(lwrap, a); lscroll.appendChild(a); lwrap.appendChild(lscroll);
