@@ -433,6 +433,33 @@ body.feishu-mode .pager{display:none}
 @media (max-width:820px){.md img{max-width:82%;max-height:340px}}
 #outlineFab{display:none;position:fixed;right:16px;bottom:22px;z-index:55;border:1px solid var(--line);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:11px 18px;font-size:13.5px;font-weight:700;box-shadow:0 8px 24px rgba(20,20,19,.3);cursor:pointer}
 @media (max-width:820px){body.feishu-mode #outlineFab{display:block}}
+
+/* ---------- 短笔记分页 / 飞书默认折叠 / 统一折叠交互 ---------- */
+.note-pager{display:flex;gap:12px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+.note-pager button{flex:1;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color .25s ease,border-color .25s ease}
+.note-pager button:hover{background:var(--card-hover);border-color:var(--line2)}
+.note-pager .pager-dir{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--ink3);margin-bottom:4px}
+.note-pager .pager-title{font-family:var(--font-serif);font-size:15px;font-weight:600;line-height:1.5}
+.note-pager .pager-next{text-align:right}
+.note-pager .pager-spacer{flex:1}
+.fs-toolbar{display:flex;gap:8px;padding:2px 10px 10px}
+.fs-toolbar button{flex:1;padding:7px 0;border:1px solid var(--sb-line);border-radius:999px;background:none;color:var(--sb-ink2);font-size:12.5px;cursor:pointer;transition:background-color .25s ease,color .25s ease}
+.fs-toolbar button:hover{background:var(--sb-hover);color:var(--sb-ink)}
+.fs-hint{padding:0 10px 10px;font-size:12px;line-height:1.7;color:var(--sb-ink2)}
+.md .fs-sec{animation:groupIn .35s ease both}
+.md .fs-sec.content-closed>.fs-sec-body>*:not(.fs-sec){display:none}
+.md .fs-sec.subtree-closed>.fs-sec-body>.fs-sec{display:none}
+.md .fs-sec.content-closed>h1 .fs-fold,.md .fs-sec.content-closed>h2 .fs-fold,.md .fs-sec.content-closed>h3 .fs-fold{transform:rotate(-90deg)}
+.md .fs-sec>h1,.md .fs-sec>h2,.md .fs-sec>h3{cursor:pointer}
+.md .fs-fold{width:32px;height:32px;font-size:13px}
+.fs-chev{width:24px;height:24px;font-size:11px;border-radius:6px}
+.fs-chev:hover{background:var(--sb-hover)}
+.fs-node:not(.closed)>.fs-children{animation:groupIn .35s ease both}
+.fs-link .fs-open-dot{display:none;flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#c96f4a;margin-top:8px}
+.fs-link.content-open .fs-open-dot{display:block}
+.group-head .chev{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;font-size:12px}
+.toc-toggle{width:36px;height:36px;font-size:12px}
+@media (max-width:820px){.note-pager{flex-direction:column}.note-pager .pager-next{text-align:left}}
 </style>
 </head>
 <body>
@@ -1302,6 +1329,42 @@ https://526900.pages.dev/p/9amJ8MuS
   }
 
 
+  /* ---------- 按目录分割短笔记 ---------- */
+  function splitNotes(){
+    var lines = getSource().split("\n");
+    var notes = [], group = null, cur = null, inFence = false;
+    function pushCur(){ if (cur) { cur.md = cur.lines.join("\n").trim(); notes.push(cur); cur = null; } }
+    lines.forEach(function(line){
+      if (/^\s*```/.test(line)) inFence = !inFence;
+      var h = !inFence && line.match(/^(#{1,3})\s+(.*)$/);
+      if (h && h[1].length === 1 && group === null && !cur) {
+        cur = { group: "索引", title: h[2].trim(), num: "", lines: [], subs: [], intro: true };
+        return;
+      }
+      if (h && h[1].length === 1) {
+        pushCur(); group = h[2].trim();
+        cur = { group: group, title: null, num: "", lines: [], subs: [], pre: true };
+        return;
+      }
+      if (h && h[1].length === 2) {
+        if (cur && cur.pre && cur.lines.join("").trim() === "") cur = null;
+        else if (cur && cur.pre) { cur.title = "基础网络条件"; pushCur(); }
+        else pushCur();
+        var m = h[2].trim().match(/^(\d+\.\d+)\s*(.*)$/);
+        cur = { group: group, title: h[2].trim(), num: m ? m[1] : "", lines: [], subs: [] };
+        return;
+      }
+      if (h && h[1].length === 3 && cur) cur.subs.push(h[2].trim());
+      if (cur) cur.lines.push(line);
+    });
+    if (cur && cur.pre && cur.lines.join("").trim() === "") cur = null;
+    pushCur();
+    notes.forEach(function(n, i){ n.idx = i; });
+    return notes;
+  }
+  var NOTES = splitNotes();
+  var currentNote = 0;
+
   function headings(){
     var tmp = document.createElement("div");
     tmp.innerHTML = parseMarkdown(getSource());
@@ -1320,52 +1383,101 @@ https://526900.pages.dev/p/9amJ8MuS
     }
     if (window.innerWidth <= 820) closeDrawer();
   }
+
+  /* ---------- 知识库页:短笔记 ---------- */
+  function noteBodyMd(n){
+    if (!n.intro) return n.md;
+    var list = NOTES.slice(1).map(function(x){
+      return "- [" + x.title + "](#note-" + x.idx + ") — " + x.group;
+    }).join("\n");
+    return n.md + "\n\n## 全部条目\n\n" + list;
+  }
+  function renderNote(idx, subIdx){
+    currentNote = idx;
+    var n = NOTES[idx];
+    var kicker = n.intro ? "个人知识库 · 索引" : n.group;
+    var title = n.intro ? "索引总览" : n.title;
+    mdView.innerHTML = '<p class="kicker">' + escapeHtml(kicker) + "</p><h1>" + escapeHtml(title) + "</h1>" + parseMarkdown(noteBodyMd(n));
+    decorate();
+    mdView.querySelectorAll("h3").forEach(function(h, i){ h.id = "note-sub-" + i; });
+    mdView.querySelectorAll('a[href^="#note-"]').forEach(function(a){
+      a.addEventListener("click", function(e){
+        e.preventDefault();
+        renderNote(parseInt(a.getAttribute("href").slice(6), 10));
+      });
+    });
+    var pager = document.createElement("div"); pager.className = "note-pager";
+    function pagerBtn(note, dir, cls){
+      if (!note) { var sp = document.createElement("div"); sp.className = "pager-spacer"; return sp; }
+      var b = document.createElement("button"); b.type = "button"; b.className = cls;
+      b.innerHTML = '<span class="pager-dir">' + dir + '</span><span class="pager-title"></span>';
+      b.querySelector(".pager-title").textContent = note.intro ? "索引总览" : note.title;
+      b.addEventListener("click", function(){ renderNote(note.idx); });
+      return b;
+    }
+    pager.appendChild(pagerBtn(NOTES[idx - 1], "上一篇", "pager-prev"));
+    pager.appendChild(pagerBtn(NOTES[idx + 1], "下一篇", "pager-next"));
+    mdView.appendChild(pager);
+    document.getElementById("crumb").textContent = title;
+    document.querySelectorAll(".nav-item[data-note]").forEach(function(l){
+      l.classList.toggle("active", +l.getAttribute("data-note") === idx);
+    });
+    reader.scrollTop = 0;
+    var inner = document.querySelector(".reader-inner");
+    inner.classList.remove("page-enter"); void inner.offsetWidth; inner.classList.add("page-enter");
+    if (subIdx != null) {
+      var t = document.getElementById("note-sub-" + subIdx);
+      if (t) t.scrollIntoView({ block: "start" });
+    }
+    if (window.innerWidth <= 820) closeDrawer();
+  }
   function buildKbNav(){
     var nav = document.getElementById("kbNav");
-    var heads = headings();
-    var group = null, items = null, wrap = null, toc = null;
-    heads.forEach(function(hd, idx){
-      if (hd.level === 1) {
-        group = document.createElement("div"); group.className = "group"; group.setAttribute("data-group","");
+    var groups = {};
+    NOTES.forEach(function(n){
+      var gname = n.intro ? "索引" : n.group;
+      if (!groups[gname]) {
+        var group = document.createElement("div"); group.className = "group"; group.setAttribute("data-group","");
         var head = document.createElement("button"); head.className = "group-head"; head.type = "button";
+        head.setAttribute("aria-expanded", "true");
         head.innerHTML = '<span class="chev">▾</span>';
-        head.appendChild(document.createTextNode(hd.text));
-        head.addEventListener("click", function(){ group.classList.toggle("closed"); });
-        items = document.createElement("div"); items.className = "group-items";
+        head.appendChild(document.createTextNode(gname));
+        head.addEventListener("click", function(){
+          var closed = group.classList.toggle("closed");
+          head.setAttribute("aria-expanded", closed ? "false" : "true");
+        });
+        var items = document.createElement("div"); items.className = "group-items";
         group.appendChild(head); group.appendChild(items); nav.appendChild(group);
-        wrap = null; toc = null;
-      } else if (hd.level === 2 && items) {
-        wrap = document.createElement("div"); wrap.className = "nav-wrap";
-        var m = hd.text.match(/^(\d+\.\d+)\s*(.*)$/);
-        var btn = document.createElement("button"); btn.type = "button"; btn.className = "nav-item";
-        btn.setAttribute("data-nav", hd.id);
-        btn.setAttribute("data-search", hd.text.toLowerCase());
-        btn.innerHTML = '<span class="num"></span><span class="t"><span class="t-main"></span></span>';
-        btn.querySelector(".num").textContent = m ? m[1] : "";
-        btn.querySelector(".t-main").textContent = m ? m[2] : hd.text;
-        btn.addEventListener("click", function(){ gotoHeading(hd.id); });
-        wrap.appendChild(btn);
-        var hasKids = idx + 1 < heads.length && heads[idx + 1].level === 3;
-        if (hasKids) {
-          var tog = document.createElement("button");
-          tog.type = "button"; tog.className = "toc-toggle"; tog.textContent = "▾";
-          tog.setAttribute("aria-label", "展开或收起子目录"); tog.setAttribute("aria-expanded", "true");
-          wrap.classList.add("toc-open");
-          tog.addEventListener("click", function(){
-            var open = wrap.classList.toggle("toc-open");
-            tog.setAttribute("aria-expanded", open ? "true" : "false");
-          });
-          wrap.appendChild(tog);
-          toc = document.createElement("div"); toc.className = "toc"; wrap.appendChild(toc);
-        } else toc = null;
-        items.appendChild(wrap);
-      } else if (hd.level === 3 && toc) {
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "toc-link toc-l3"; b.textContent = hd.text;
-        b.setAttribute("data-toc", hd.id); b.setAttribute("data-search", hd.text.toLowerCase());
-        b.addEventListener("click", function(){ gotoHeading(hd.id); });
-        toc.appendChild(b);
+        groups[gname] = items;
       }
+      var wrap = document.createElement("div"); wrap.className = "nav-wrap";
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "nav-item";
+      btn.setAttribute("data-note", n.idx);
+      btn.innerHTML = '<span class="num"></span><span class="t"><span class="t-main"></span></span>';
+      btn.querySelector(".num").textContent = n.intro ? "⌂" : (n.num || "·");
+      btn.querySelector(".t-main").textContent = n.intro ? "索引总览" : n.title.replace(/^\d+\.\d+\s*/, "");
+      btn.addEventListener("click", function(){ renderNote(n.idx); });
+      wrap.appendChild(btn);
+      if (n.subs.length) {
+        var tog = document.createElement("button");
+        tog.type = "button"; tog.className = "toc-toggle"; tog.textContent = "▾";
+        tog.setAttribute("aria-label", "展开或收起子目录"); tog.setAttribute("aria-expanded", "true");
+        wrap.classList.add("toc-open");
+        tog.addEventListener("click", function(){
+          var open = wrap.classList.toggle("toc-open");
+          tog.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        wrap.appendChild(tog);
+        var toc = document.createElement("div"); toc.className = "toc";
+        n.subs.forEach(function(st, si){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "toc-link toc-l3"; b.textContent = st;
+          b.addEventListener("click", function(){ renderNote(n.idx, si); });
+          toc.appendChild(b);
+        });
+        wrap.appendChild(toc);
+      }
+      groups[gname].appendChild(wrap);
     });
     var search = document.getElementById("search");
     search.addEventListener("input", function(){
@@ -1377,9 +1489,23 @@ https://526900.pages.dev/p/9amJ8MuS
           w.style.display = hit ? "" : "none"; if (hit) any = true;
         });
         g.style.display = any ? "" : "none";
-        if (q) g.classList.remove("closed");
+        if (q) { g.classList.remove("closed"); g.querySelector(".group-head").setAttribute("aria-expanded", "true"); }
       });
     });
+  }
+
+  /* ---------- 飞书页:默认只展开至最细标题,内容手动点开 ---------- */
+  function syncOutline(sec){
+    var head = sec.querySelector(":scope > h1, :scope > h2, :scope > h3");
+    if (!head || !head.id) return;
+    var link = document.querySelector('.fs-link[data-fs="' + head.id + '"]');
+    if (link) link.classList.toggle("content-open", !sec.classList.contains("content-closed"));
+    var tog = head.querySelector(".fs-fold");
+    if (tog) tog.setAttribute("aria-expanded", sec.classList.contains("content-closed") ? "false" : "true");
+  }
+  function setSecContent(sec, open){
+    sec.classList.toggle("content-closed", !open);
+    syncOutline(sec);
   }
   function foldSections(){
     var nodes = Array.prototype.slice.call(mdView.childNodes);
@@ -1390,16 +1516,21 @@ https://526900.pages.dev/p/9amJ8MuS
       if (isHead) {
         var level = +node.tagName.charAt(1);
         while (stack.length > 1 && stack[stack.length - 1].level >= level) stack.pop();
-        var sec = document.createElement("section"); sec.className = "fs-sec";
+        var sec = document.createElement("section"); sec.className = "fs-sec content-closed";
         var body = document.createElement("div"); body.className = "fs-sec-body";
         var tog = document.createElement("button");
         tog.type = "button"; tog.className = "fs-fold"; tog.textContent = "▼";
-        tog.setAttribute("aria-label", "收起或展开本节"); tog.setAttribute("aria-expanded", "true");
-        tog.addEventListener("click", function(){
-          var closed = sec.classList.toggle("closed");
-          tog.setAttribute("aria-expanded", closed ? "false" : "true");
+        tog.setAttribute("aria-label", "展开或收起本节详细内容"); tog.setAttribute("aria-expanded", "false");
+        tog.addEventListener("click", function(e){
+          e.stopPropagation();
+          setSecContent(sec, sec.classList.contains("content-closed"));
         });
         node.insertBefore(tog, node.firstChild);
+        node.title = "点击展开 / 收起详细内容";
+        node.addEventListener("click", function(e){
+          if (e.target.closest("a")) return;
+          setSecContent(sec, sec.classList.contains("content-closed"));
+        });
         sec.appendChild(node); sec.appendChild(body);
         stack[stack.length - 1].body.appendChild(sec);
         stack.push({ level: level, body: body });
@@ -1412,6 +1543,28 @@ https://526900.pages.dev/p/9amJ8MuS
   function buildFeishuTree(){
     var heads = headings();
     var tree = document.getElementById("feishuTree");
+    var label = document.querySelector(".fs-outline-label");
+    var toolbar = document.createElement("div"); toolbar.className = "fs-toolbar";
+    var bOpen = document.createElement("button"); bOpen.type = "button"; bOpen.textContent = "全部展开";
+    var bClose = document.createElement("button"); bClose.type = "button"; bClose.textContent = "全部收起";
+    bOpen.addEventListener("click", function(){
+      mdView.querySelectorAll(".fs-sec").forEach(function(sec){
+        sec.classList.remove("subtree-closed"); setSecContent(sec, true);
+      });
+      tree.querySelectorAll(".fs-node.closed").forEach(function(nd){ nd.classList.remove("closed"); });
+    });
+    bClose.addEventListener("click", function(){
+      mdView.querySelectorAll(".fs-sec").forEach(function(sec){
+        sec.classList.remove("subtree-closed"); setSecContent(sec, false);
+      });
+      tree.querySelectorAll(".fs-node.closed").forEach(function(nd){ nd.classList.remove("closed"); });
+      reader.scrollTop = 0;
+    });
+    toolbar.appendChild(bOpen); toolbar.appendChild(bClose);
+    var hint = document.createElement("div"); hint.className = "fs-hint";
+    hint.textContent = "默认只显示标题，点标题展开详细内容；点大纲三角收起 / 展开下级标题。";
+    label.parentNode.insertBefore(toolbar, tree);
+    label.parentNode.insertBefore(hint, tree);
     var stack = [{ level: 0, children: tree }];
     heads.forEach(function(hd, idx){
       var node = document.createElement("div"); node.className = "fs-node";
@@ -1419,10 +1572,19 @@ https://526900.pages.dev/p/9amJ8MuS
       btn.type = "button"; btn.className = "fs-link fs-l" + hd.level;
       btn.setAttribute("data-fs", hd.id);
       var hasKids = idx + 1 < heads.length && heads[idx + 1].level > hd.level;
-      btn.innerHTML = '<span class="fs-chev">' + (hasKids ? "▾" : "") + '</span><span class="fs-txt"></span>';
+      btn.innerHTML = '<span class="fs-chev">' + (hasKids ? "▾" : "") + '</span><span class="fs-txt"></span><span class="fs-open-dot"></span>';
       btn.querySelector(".fs-txt").textContent = hd.text;
+      btn.setAttribute("aria-expanded", "true");
       btn.addEventListener("click", function(e){
-        if (hasKids && e.target.classList.contains("fs-chev")) { node.classList.toggle("closed"); return; }
+        if (hasKids && e.target.closest(".fs-chev")) {
+          var closed = node.classList.toggle("closed");
+          btn.setAttribute("aria-expanded", closed ? "false" : "true");
+          var head = document.getElementById(hd.id);
+          if (head) head.parentElement.classList.toggle("subtree-closed", closed);
+          return;
+        }
+        var head2 = document.getElementById(hd.id);
+        if (head2) setSecContent(head2.parentElement, true);
         gotoHeading(hd.id);
       });
       node.appendChild(btn);
@@ -1434,10 +1596,11 @@ https://526900.pages.dev/p/9amJ8MuS
     });
   }
   function render(mode){
-    var kicker = mode === "feishu" ? "Muse零基础注册教程" : "01 · 教程原文";
-    mdView.innerHTML = '<p class="kicker">' + kicker + "</p>" + parseMarkdown(getSource());
+    if (mode === "kb") { renderNote(currentNote); return; }
+    document.getElementById("crumb").textContent = "Muse零基础注册教程";
+    mdView.innerHTML = parseMarkdown(getSource());
     decorate();
-    if (mode === "feishu") foldSections();
+    foldSections();
     reader.scrollTop = 0;
     var inner = document.querySelector(".reader-inner");
     inner.classList.remove("page-enter"); void inner.offsetWidth; inner.classList.add("page-enter");
@@ -1459,7 +1622,7 @@ https://526900.pages.dev/p/9amJ8MuS
   }
   switchKb.addEventListener("click", function(){ setPageMode("kb"); });
   switchFeishu.addEventListener("click", function(){ setPageMode("feishu"); });
-  
+
   document.querySelectorAll("[data-group-toggle]").forEach(function(btn){
     btn.addEventListener("click", function(){ btn.closest("[data-group]").classList.toggle("closed"); });
   });
@@ -1495,18 +1658,10 @@ https://526900.pages.dev/p/9amJ8MuS
       var limit = reader.getBoundingClientRect().top + 90;
       var curId = null;
       mdView.querySelectorAll("h1,h2,h3").forEach(function(h){
-        if (h.id && h.getBoundingClientRect().top <= limit) curId = h.id;
+        if (h.id && h.getBoundingClientRect().top <= limit && h.offsetParent !== null) curId = h.id;
       });
-      document.querySelectorAll(".fs-link,.toc-link").forEach(function(l){
-        var on = (l.getAttribute("data-fs") || l.getAttribute("data-toc")) === curId;
-        l.classList.toggle("current", on);
-      });
-      var curNav = null;
-      mdView.querySelectorAll("h2").forEach(function(h){
-        if (h.id && h.getBoundingClientRect().top <= limit) curNav = h.id;
-      });
-      document.querySelectorAll(".nav-item[data-nav]").forEach(function(l){
-        l.classList.toggle("active", l.getAttribute("data-nav") === curNav);
+      document.querySelectorAll(".fs-link").forEach(function(l){
+        l.classList.toggle("current", l.getAttribute("data-fs") === curId);
       });
     });
   }, { passive: true });
