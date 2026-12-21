@@ -250,6 +250,11 @@ body.sb-in .scrim{opacity:1;pointer-events:auto}
 
 /* ---------- reader / markdown ---------- */
 .reader-inner{max-width:860px;margin:0 auto;padding:34px 26px 72px}
+.link-tip{display:flex;align-items:flex-start;gap:10px;margin:0 0 22px;padding:12px 14px;border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:12px;background:var(--gold-soft);color:var(--ink);font-family:var(--font-sans);font-size:14.5px;line-height:1.65;box-shadow:var(--shadow)}
+.link-tip b{color:var(--gold-ink)}
+.link-tip .link-tip-close{flex:0 0 auto;margin-left:auto;min-width:32px;min-height:32px;padding:2px 8px;border:1px solid var(--line2);border-radius:999px;background:var(--surface);color:var(--ink2);font-size:15px;line-height:1}
+.link-tip .link-tip-close:hover{background:var(--surface2);color:var(--ink)}
+@media (max-width:640px){.link-tip{font-size:14px;padding:11px 12px;margin-bottom:18px}}
 /* 长链接 / 长 URL(纯文本或链接)必须在正文宽度内断行,不得撑宽页面 */
 .md{overflow-wrap:anywhere}
 /* 正文链接统一渲染为深色代码块小窗,与代码块完全一致:深色圆角块、等宽字体、单行不换行,
@@ -601,6 +606,10 @@ body.feishu-mode .pager{display:none}
     </header>
     <main class="reader" id="reader">
       <div class="reader-inner">
+        <div class="link-tip" id="linkTip" role="note">
+          <span><b>链接提醒：</b>教程里的链接都可以直接点开跳转；如果点了跳转不了，就复制链接，粘贴到别的浏览器打开。</span>
+          <button type="button" class="link-tip-close" aria-label="关闭链接提醒" onclick="document.getElementById('linkTip').remove()">×</button>
+        </div>
         <article class="md" id="mdView"></article>
       </div>
     </main>
